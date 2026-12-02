@@ -59,3 +59,32 @@ resource :geocorder(位置情報)と入力すると作成・詳細・編集な�
 指定したアクション以外の機能を生成されないように設定できる。  
 newとcreateと記述した場合editやdestoroyは生成されない。  
 
+【ネストしたルーティング】  
+ルーティングはネストさせることができる。  
+その場合、どのリソースがどのリソースに属しているのかが分かりやすくなる。  
+以下の例ではboardというルートの中でcommentsというルートが定義されているので、  
+掲示板内のコメントだと直感的にわかる。  
+```
+resources:boards do
+    resources :comments
+end
+```  
+【shallowオプション】  
+shallowオプションはネストした一部のアクションに対して付すことができ、  
+親リソースのIDを含まないURLを生成してくれる。  
+例えばコメントの削除機能などはコメントを操作する為だけの機能なので、  
+親となる掲示板には必要ない。  
+```
+●shallowオプションを使っていない場合
+
+コメントの作成: /boards/:board_id/comments
+コメントの編集: /boards/:board_id/comments/:id/edit
+コメントの削除: /boards/:board_id/comments/:id
+コメントの表示: /boards/:board_id/comments/:id
+●shallowオプションを使った場合
+
+コメントの作成: /boards/:board_id/comments
+コメントの編集: /comments/:id/edit
+コメントの削除: /comments/:id
+コメントの表示: /comments/:id
+```
