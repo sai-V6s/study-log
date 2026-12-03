@@ -25,3 +25,18 @@ FROM: 使用するベースイメージを指定する
 RUN: コンテナ内で実行するコマンドを指定する  
 COPYやADD: ファイルやディレクトリをコンテナ内にコピーする  
 CMDやENTRYPOINT: コンテナ起動時に実行するデフォルトのコマンドを指定する  
+
+【様々なコマンド】  
+・docker ps  
+立ち上がっているアプリのコンテナのIDを確認できる。 
+``` 
+CONTAINER ID   IMAGE                       COMMAND                  CREATED         STATUS         PORTS                    NAMES
+a1b2c3d4e5f6   xxxxx_rails_basic-web       "bin/docker-entrypoi…"   2 minutes ago   Up 2 minutes   0.0.0.0:3000->3000/tcp   xxxxx_rails_basic-web-1
+...
+```  
+
+・docker attach CONTAINER ID  
+docker内でアプリのログを確認できる  
+下の順番で終了できる
+- controlキー + Pキー  
+- controlキー + Qキー  
