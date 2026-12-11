@@ -186,3 +186,9 @@ docker compose exec web bundle exec rails db:migrate RAILS_ENV=test
 ・パーシャル
 ・Decorator
 ・helper
+
+
+特に指定がない場合は、リンクを押下した場合、HTTPメソッドはGETが指定される。
+ルーティングでGET以外を指定してしまっているとその場合に齟齬が生まれてしまうことになる。
+それを避けるため、link_toタグ内に,ターボメソッドを追加してHTTPメソッドを指定できる 
+data: { turbo_method: :delete }
