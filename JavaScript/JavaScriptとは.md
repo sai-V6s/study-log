@@ -27,3 +27,46 @@ let:再代入ができる変数宣言
 const:再代入ができない値を宣言する際に使用。定数などに使用する。  
 
 【データ型】  
+基本的なものは他言語と同じ  
+Number:整数や少数を扱う数値の型  
+String:テキストデータを扱う  
+Boolean:真偽値を扱う型  
+Object:複数のデータをまとめて扱うためのもの  
+例)  
+`person = { name: "Alice", age: 25 }; // オブジェクト`  
+Array:配列を扱う  
+Undefined:値が設定されていないというこを示す  
+例)  
+`notDefined; // 未定義`  
+Null:意図的にからであることを示す。  
+例)  
+`emptyValue = null; // Null`  
+
+【演算子】  
+[算術]  
+```
+console.log(a + b); // 足し算: 7
+console.log(a - b); // 引き算: 3
+console.log(a * b); // 掛け算: 10
+console.log(a / b); // 割り算: 2.5
+console.log(a % b); // 剰余: 1（割った後の余り）
+console.log(a ** b); // 累乗: 25（5の2乗）  
+```
+[比較]  
+```  
+console.log(x == y); // 等しいか: false
+console.log(x === y); // 厳密に等しいか: false
+console.log(x != y); // 等しくないか: true
+console.log(x !== y); // 厳密に等しくないか: true
+console.log(x < y); // より小さいか: true
+console.log(x > y); // より大きいか: false
+console.log(x <= y); // 以下か: true
+console.log(x >= y); // 以上か: false  
+```  
+[論理]  
+```  
+console.log(isTrue && isFalse); // AND: 両方がtrueの場合のみtrue。結果はfalse
+console.log(isTrue || isFalse); // OR: どちらかがtrueならtrue。結果はtrue
+console.log(!isTrue); // NOT: trueをfalseに、falseをtrueに反転。結果はfalse  
+```  
+
