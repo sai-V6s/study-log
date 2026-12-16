@@ -1,4 +1,4 @@
-関数  
+関数----------------------------------------------------  
 
 【関数の宣言】  
 function 関数名(引数) {処理}  
@@ -43,7 +43,7 @@ function square(num) {
 console.log(square(5)); // 25 と出力されます。
 ```  
 
-DOM
+DOM-------------------------------------------------------
 
 【DOM（Document Object Model）とは】  
 DOMとはHTMLと連携してJavaScript側でもHTMLの内容や構造を編集できるようにする機能のこと。  
@@ -123,4 +123,50 @@ let oldParagraph = document.querySelector('p');
 oldParagraph.remove();
 ```  
 
-【イベント】  
+
+イベント--------------------------------------------------
+
+【イベントとは】  
+ユーザーのある操作(クリックなど)をトリガーに特定のコード(イベントハンドラという)を実行できる仕組み  
+
+【よく使われるイベント】  
+click：ユーザーが要素をクリックしたときに発生します。  
+mouseover：ユーザーが要素にマウスを乗せたときに発生します。  
+mouseout：ユーザーが要素からマウスを離したときに発生します。  
+keydown：ユーザーがキーを押したときに発生します。  
+load：ページや画像が読み込まれたときに発生します。  
+change：フォームの値が変更されたときに発生します。  
+
+【イベントハンドラの設定】  
+設定方法はいくつかある。  
+●HTMLに直接記述する  
+`<button onclick="alert('Button clicked!')">Click me</button>`  
+●JavaScriptの関数内に設定する  
+```
+<script>
+  let button = document.getElementById('myButton');
+  button.onclick = function() {
+    alert('Button clicked!');
+  };
+</script>
+```  
+●addEventListenerメソッドで設定  
+最も推奨される方法。複数イベントハンドラを設定できる。  
+addEventListenerメソッドの第1引数にはイベント名、第2引数にはイベントハンドラとなる準備していた関数を指定  
+```
+<script>
+  // alertを呼び出す関数
+  function showAlert() {
+    alert('Button clicked!');
+  }
+  let button = document.getElementById('myButton');
+  button.addEventListener('click', showAlert);
+</script>
+```  
+
+(補足、イベントのトリガーとなる操作例)  
+マウスが重なったとき  
+`button.addEventListener('mouseover', function() {`  
+キーボードが入力された時  
+`inputField.addEventListener('keydown', function(event) {`
+
