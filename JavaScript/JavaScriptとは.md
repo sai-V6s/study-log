@@ -70,3 +70,10 @@ console.log(isTrue || isFalse); // OR: どちらかがtrueならtrue。結果は
 console.log(!isTrue); // NOT: trueをfalseに、falseをtrueに反転。結果はfalse  
 ```  
 
+【JavaScriptにおけるデバック】  
+
+→ブラウザの開発者ツールの使用  
+・console.log()による値の確認  
+・Sources/Debuggerパネル：コードの実行を一時停止し、変数の状態を確認できる  
+ブレークポイントを設定して、一つ一つ処理を実行して流れを見ることができる。  
+・エラーコンソール：JavaScriptエラーの内容と発生箇所を確認できる  
