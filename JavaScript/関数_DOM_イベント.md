@@ -115,13 +115,18 @@ let newParagraph = document.createElement('p');
 newParagraph.textContent = 'これは新しい段落です';
 // 新しい段落をbody要素に追加
 document.body.appendChild(newParagraph);
-```
+```  
+
 ・removeで要素を削除  
 ```
 let oldParagraph = document.querySelector('p');
 // 既存の段落を削除
 oldParagraph.remove();
 ```  
+【DOMで使える技術】  
+・ポップアップウィンドウ(モーダルダイアログ)  
+・プルダウンメニュー(ドロップダウンメニュー)  
+・タブ切り替え 複数のコンテンツをタブ形式で分割して表示  
 
 
 イベント--------------------------------------------------
