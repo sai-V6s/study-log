@@ -192,3 +192,12 @@ docker compose exec web bundle exec rails db:migrate RAILS_ENV=test
 ルーティングでGET以外を指定してしまっているとその場合に齟齬が生まれてしまうことになる。
 それを避けるため、link_toタグ内に,ターボメソッドを追加してHTTPメソッドを指定できる 
 data: { turbo_method: :delete }
+
+処理	役割
+
+fetch	非同期HTTP通信によってリクエストを送る
+Ajax	非同期通信によってページ全体を再読み込みせずにデータを取得・送信する手法
+DOM操作	HTMLの要素や表示内容を変更する処理  
+※Ajaxは非同期通信を利用した仕組み全体を指し、
+その通信を実際に行う手段としてfetchなどがある。
+Ajaxの方が概念的でfetchの方が手段的
