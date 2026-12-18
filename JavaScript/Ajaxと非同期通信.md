@@ -40,7 +40,7 @@ setTimeout(() => {
 console.log("処理終了");
 ```
 
-【Promiseについて】  
+【Promiseについて】--------------------------------------  
 Promiseは非同期通信を行う上で重要となるオブジェクト  
 「約束」を意味しており。非同期通信が終えた際にその結果を通知する仕組み。  
 Promiseの状態基本的に一方通行で保留から次の状態に移行した後保留に戻ることはない。  
@@ -78,3 +78,40 @@ doubleAfter1Second(5)
 ・Promise.allは複数のPromiseを並行して処理して、  
 全てのPromiseが解決されたときに後続の処理を実行させるためのメソッド  
 ・Promise.raceは複数のPromiseのうち最初に解決されたPromiseだけを取得するためのメソッド
+
+
+【async/await】-----------------------------------------  
+async/awaitとはJavaScriptにおける非同期処理をシンプルに書くための構文  
+・async：関数の前に記述することで、その関数が非同期関数であると宣言できる  
+・await：asyncで宣言された関数の中でのみ使用できる。Promiseが解決されるまで関数の実行を一時停止する。  
+
+【async関数の宣言】  
+通常の関数と同じく宣言方法はいくつかある。  
+・通常の宣言  
+`async function myAsyncFunction() {非同期処理}`  
+・アロー関数での宣言  
+`const myAsyncArrowFunction = async () => {非同期処理};`  
+・メソッドの宣言で使用する場合  
+```
+const obj = {
+  async myAsyncMethod() {
+    非同期処理
+  }
+};
+```    
+
+【async/awaitにおけるエラー操作】  
+エラーが起きた場合の処理などを記述する場合、  
+try-catch構文を使用する。  
+tryはうまくいった場合、catchはエラーが発生した場合の処理を記述  
+asyncもPromise(.all)のように複数の非同期処理を実行することができる。
+下記のようにawaitを並べることで一つずつ処理していく。    
+```
+  // 1秒待つ
+  await new Promise(resolve => setTimeout(resolve, 1000));
+  console.log("1秒経過");
+
+  // さらに2秒待つ
+  await new Promise(resolve => setTimeout(resolve, 2000));
+  console.log("さらに2秒経過");
+  ```
