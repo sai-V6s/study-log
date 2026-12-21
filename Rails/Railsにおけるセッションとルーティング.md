@@ -87,4 +87,25 @@ shallowオプションはネストした一部のアクションに対して付�
 コメントの編集: /comments/:id/edit
 コメントの削除: /comments/:id
 コメントの表示: /comments/:id
-```
+```  
+
+【collection】  
+collectionは、resorces, resorceで作成されるRESTfulなルーティングにアクションを追加する際に使用する  
+```  
+Rails.application.routes.draw do
+  ... 省略 ...
+  resources :boards, only: %i[index new create show edit update destroy] do
+    resources :comments, only: %i[create edit destroy], shallow: true
+    collection do
+      get :bookmarks
+    end
+  end
+  ... 省略 ...
+```  
+※Restfulとは  
+RESTという設計思想に沿って、URLやHTTPメソッドを使ってリソースを操作する設計方式のこと  
+難しく聞こえますが、Railsでは基本的に「データの種類ごとに、決められたルーティングとアクションを用意する」というイメージ  
+例)↓はURLとHTTPメソッドの組み合わせによって、どのリソースに対して何をするのかを表現している。  
+このRESTfulの集合がresources  
+HTTPメソッド	URL	     アクション   役割
+GET	           /boards	index	     掲示板一覧

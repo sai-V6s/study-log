@@ -55,6 +55,13 @@ sudo chown -R sai:sai db/migrate
 sudo chown sai:sai db/migrate/20260929110000_add_tel_to_users.rb
 コマンドを実行(db/migrate/20260929110000_add_tel_to_users.rb階層内のファイルのパスまで指定する例)
 
+☆権限がなくbin/devを実行できない場合。(bin/railsも同様)
+ls -l bin/devでステータスを確認した場合下記のように出力される。
+-rw-r--r-- 1 root root  ...
+rの前にxが必要になる為、下記コマンドで権限を追加してあげる必要がある。
+chmod +x bin/dev
+-rwxr-xr-x 1 root root ...
+
 ・ActiveRecordとマイグレーションの役割と使い分け
 　ActiveRecordはその名の通り基本的にDBの中身のレコードを操作する
 　対してマイグレーションはDBの枠組みと内部の構造を定義する。
